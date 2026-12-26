@@ -1,0 +1,102 @@
+# Unitree Go2 EDU on the robot: sensor poses of the Unitree go2_description.
+# For the newtonian simulator, use newtonian_go2.yaml ; its sensor poses differ (see the README).
+/**/estimators_terrain:
+
+  ros__parameters:
+
+    topics:
+      depth: "depth"
+      camera_info: "camera_info"
+      cloud: "lidar/cloud"              # 3D lidar (L1) ; "" turns it off
+      odometry: "odometry"
+      joint_states: "joint_states"
+      terrain: "terrain"
+      markers: "terrain/markers"
+      diagnostic: "estimators/terrain/diagnostic"
+    frame_id: "odom"
+    odometry_tolerance: 0.05            # s
+    publish_rate: 20.0                  # Hz
+    use_message_stamps: true
+    use_odometry_z_variance: false      # keep false for drifting odometry whose vertical variance grows unbounded
+    depth_qos: "default"                # 'default' (reliable) || 'sensor_data' (best effort) ; same as the 'qos' of the newtonian 'depth' sensor
+    depth_qos_depth: 2
+
+    camera:
+      offset: [0.30, 0.0, 0.05, 0.0, 0.52, 0.0]   # camera frame in the base frame [x, y, z, roll, pitch, yaw] ; use your calibration
+
+    map:                                # robot-centric, aligned with the world x and y axes
+      columns: 101
+      rows: 101
+      spacing: 0.04                     # m
+      mahalanobis_threshold: 3.0        # standard deviations
+      multi_height_variance: 0.002      # m^2 per frame below the gate
+      replace_confirmations: 2          # frames in a row above the gate before a cell is replaced
+      time_variance: 0.0002             # m^2/s
+      min_variance: 0.000001            # m^2
+      max_variance: 0.01                # m^2 ; a cell is unknown above this variance
+      fill: "mean"                      # 'mean' || 'min' ; value of the unknown cells from their known neighbors
+
+    depth:
+      stride: 2                         # px
+      min_range: 0.1                    # m
+      max_range: 3.0                    # m
+      max_height: 0.3                   # m above the base
+      noise:                            # sigma_axial = a + b (d - d0)^2 ; sigma_lateral = pixels d / f ; stereo RMS: b = subpixel / (f B)
+        axial_a: 0.001                  # m
+        axial_b: 0.0036                 # 1/m ; 0.08 / (442 px x 0.05 m), 848 x 480 stereo camera
+        axial_d0: 0.0                   # m
+        lateral_pixels: 0.8             # px
+
+    body:                               # box of the robot in the base frame ; points in it are ignored
+      enabled: true
+      min: [-0.45, -0.25, -0.14]        # m
+      max: [0.45, 0.25, 0.20]           # m
+
+    legs:                               # one capsule per thigh and calf from the joint states ; points in them are ignored
+      enabled: true
+      radius: 0.055                     # m ; leg, foot, and leg motion during the sensor latency
+      hip_x: 0.1934                     # m ; Unitree Go2 (go2.xml)
+      hip_y: 0.0465                     # m
+      thigh_y: 0.0955                   # m
+      thigh: 0.213                      # m
+      calf: 0.213                       # m ; knee to foot center
+      joint_names: [
+        FR_hip_joint, FR_thigh_joint, FR_calf_joint,
+        FL_hip_joint, FL_thigh_joint, FL_calf_joint,
+        RR_hip_joint, RR_thigh_joint, RR_calf_joint,
+        RL_hip_joint, RL_thigh_joint, RL_calf_joint
+      ]
+
+    cloud:                              # Unitree L1 on the Go2 head
+      offset: [0.28945, 0.0, -0.046825, 0.0, 2.8782, 0.0]   # lidar frame in the base frame ; go2_description 'radar' joint ; use your calibration
+      stride: 1                         # points
+      min_range: 0.05                   # m
+      max_range: 10.0                   # m
+      max_height: 0.3                   # m above the base
+      noise:
+        range: 0.02                     # m ; L1 accuracy +-2 cm (check the L1 manual)
+        angle: 0.002                    # rad
+      visibility_stride: 1              # points
+
+    initialize:                         # ground below the base, which the camera cannot see
+      enabled: true
+      radius: 0.35                      # m
+      base_height: 0.27                 # m above the ground when the robot stands ; home height of controllers_mppi
+      variance: 0.0001                  # m^2
+
+    visibility:                         # clears the cells that a ray passes below
+      enabled: true
+      stride: 4                         # one ray in stride x stride points
+      margin: 0.03                      # m
+      end_cells: 2
+
+    visualization:
+      enabled: true
+      style: "ticks"                    # 'ticks' || 'points' || 'spheres'
+      rate: 5.0                         # Hz
+      stride: 1                         # cells
+      size: 0.015                       # m
+      height_min: -0.2                  # m (blue)
+      height_max: 0.3                   # m (red)
+      reference: "ground"               # 'ground' (relative to the ground below the base) || 'world' (world z)
+      show_filled: true                 # draws the filled cells in gray
