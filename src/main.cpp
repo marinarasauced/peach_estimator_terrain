@@ -4,7 +4,7 @@
 // Date : 2026-12-08
 // Created by : Marina NELSON
 //
-// This file contains the entry point for the estimators_terrain ROS 2 node.
+// This file contains the entry point for the peach_estimators_terrain ROS 2 node.
 //
 // =================================================================================================
 
@@ -13,7 +13,7 @@
 
 #include <rclcpp/rclcpp.hpp>
 
-#include "estimators_terrain/node.hpp"
+#include "peach_estimators_terrain/node.hpp"
 
 
 int main(
@@ -23,11 +23,11 @@ int main(
 {
     rclcpp::init(argc, argv);
 
-    std::shared_ptr<estimators::terrain::Node> node;
+    std::shared_ptr<peach::estimators::terrain::Node> node;
     try {
-        node = std::make_shared<estimators::terrain::Node>();
+        node = std::make_shared<peach::estimators::terrain::Node>();
     } catch (const std::exception& e) {
-        RCLCPP_FATAL(rclcpp::get_logger("estimators_terrain"), "%s", e.what());
+        RCLCPP_FATAL(rclcpp::get_logger("peach_estimators_terrain"), "%s", e.what());
         rclcpp::shutdown();
         return 1;
     }

@@ -16,15 +16,15 @@
 
 #include <gtest/gtest.h>
 
-#include "estimators_terrain/elevation/map.hpp"
+#include "peach_estimators_terrain/elevation/map.hpp"
 
 
 namespace {
 
-    using estimators::terrain::ElevationMap;
-    using estimators::terrain::FuseReport;
-    using estimators::terrain::MapParameters;
-    using estimators::terrain::Point;
+    using peach::estimators::terrain::ElevationMap;
+    using peach::estimators::terrain::FuseReport;
+    using peach::estimators::terrain::MapParameters;
+    using peach::estimators::terrain::Point;
 
 
     MapParameters small(
@@ -275,7 +275,7 @@ TEST(ElevationMap, PriorCellsFollowTheBaseUntilMeasured)
 
     std::vector<float> heights;
     std::vector<std::uint8_t> filled;
-    map.fill(estimators::terrain::FillMethod::Mean, 0.0f, heights, filled);
+    map.fill(peach::estimators::terrain::FillMethod::Mean, 0.0f, heights, filled);
     std::size_t i;
     ASSERT_TRUE(map.index(0.1f, 0.0f, i));
     EXPECT_EQ(filled[i], 1);
@@ -292,7 +292,7 @@ TEST(ElevationMap, FillGivesFiniteHeightsFromTheNeighbors)
 
     std::vector<float> heights;
     std::vector<std::uint8_t> filled;
-    map.fill(estimators::terrain::FillMethod::Mean, -1.0f, heights, filled);
+    map.fill(peach::estimators::terrain::FillMethod::Mean, -1.0f, heights, filled);
 
     std::size_t i;
     ASSERT_TRUE(map.index(0.1f, 0.0f, i));
@@ -316,7 +316,7 @@ TEST(ElevationMap, MinFillTakesTheLowestNeighbor)
 
     std::vector<float> heights;
     std::vector<std::uint8_t> filled;
-    map.fill(estimators::terrain::FillMethod::Min, -1.0f, heights, filled);
+    map.fill(peach::estimators::terrain::FillMethod::Min, -1.0f, heights, filled);
 
     for (float h : heights) {
         EXPECT_FLOAT_EQ(h == 0.4f ? 0.2f : h, 0.2f);
@@ -332,7 +332,7 @@ TEST(ElevationMap, FillDoesNotSpreadThePriorCells)
 
     std::vector<float> heights;
     std::vector<std::uint8_t> filled;
-    map.fill(estimators::terrain::FillMethod::Mean, -1.0f, heights, filled);
+    map.fill(peach::estimators::terrain::FillMethod::Mean, -1.0f, heights, filled);
 
     std::size_t i;
     ASSERT_TRUE(map.index(-0.3f, 0.0f, i));
@@ -359,7 +359,7 @@ TEST(ElevationMap, FillOfAnEmptyMapIsTheFallback)
     std::vector<float> heights;
     std::vector<std::uint8_t> filled;
 
-    map.fill(estimators::terrain::FillMethod::Mean, -0.3f, heights, filled);
+    map.fill(peach::estimators::terrain::FillMethod::Mean, -0.3f, heights, filled);
 
     for (float h : heights) {
         EXPECT_FLOAT_EQ(h, -0.3f);

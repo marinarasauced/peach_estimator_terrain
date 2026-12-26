@@ -14,10 +14,10 @@
 #include <cstddef>
 #include <vector>
 
-#include "estimators_terrain/elevation/map.hpp"
+#include "peach_estimators_terrain/elevation/map.hpp"
 
 
-namespace estimators::terrain {
+namespace peach::estimators::terrain {
 
     /**
      * @brief Vector in three dimensions.
@@ -418,4 +418,4 @@ namespace estimators::terrain {
     Pose optical_in_camera(
     );
 
-} // namespace estimators::terrain
+} // namespace peach::estimators::terrain

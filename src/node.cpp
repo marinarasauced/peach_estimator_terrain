@@ -16,10 +16,10 @@
 #include <limits>
 #include <utility>
 
-#include "estimators_terrain/node.hpp"
+#include "peach_estimators_terrain/node.hpp"
 
 
-namespace estimators::terrain {
+namespace peach::estimators::terrain {
 
     namespace impl {
 
@@ -83,7 +83,7 @@ namespace estimators::terrain {
     Node::Node(
         const rclcpp::NodeOptions& options
     ) :
-        rclcpp::Node("estimators_terrain", options),
+        rclcpp::Node("peach_estimators_terrain", options),
         config_(declare_config(*this)),
         map_(config_.map)
     {
@@ -101,9 +101,9 @@ namespace estimators::terrain {
         if (config_.legs.enabled) {
             joint_state_sub_ = create_subscription<sensor_msgs::msg::JointState>(config_.topics.joint_states, sensor_qos, [this](const sensor_msgs::msg::JointState& m) { on_joint_state(m); });
         }
-        terrain_pub_ = create_publisher<estimators_terrain::msg::Terrain>(config_.topics.terrain, sensor_qos);
+        terrain_pub_ = create_publisher<peach_estimators_terrain::msg::Terrain>(config_.topics.terrain, sensor_qos);
         if (!config_.topics.diagnostic.empty()) {
-            diagnostic_pub_ = create_publisher<estimators_terrain::msg::Diagnostic>(config_.topics.diagnostic, rclcpp::QoS(10));
+            diagnostic_pub_ = create_publisher<peach_estimators_terrain::msg::Diagnostic>(config_.topics.diagnostic, rclcpp::QoS(10));
         }
         publish_timer_ = rclcpp::create_timer(this, get_clock(), impl::period(1.0 / config_.publish_rate), [this] { publish(); });
         if (config_.visualization.enabled) {
@@ -482,7 +482,7 @@ namespace estimators::terrain {
             const double mean_inn = last_report_.fused > 0 ? last_report_.innovation_sum / n_fused : 0.0;
             const double rms_inn = last_report_.fused > 0 ? std::sqrt(last_report_.innovation_sq_sum / n_fused) : 0.0;
 
-            estimators_terrain::msg::Diagnostic& d = diagnostic_msg_;
+            peach_estimators_terrain::msg::Diagnostic& d = diagnostic_msg_;
             d.header.stamp = stamp_now;
             d.initialized = !poses_.empty();
             d.duration = last_integrate_seconds_ + publish_seconds;
@@ -593,4 +593,4 @@ namespace estimators::terrain {
         return rclcpp::Time(header, get_clock()->get_clock_type()).seconds();
     }
 
-} // namespace estimators::terrain
+} // namespace peach::estimators::terrain

@@ -1,6 +1,6 @@
 # Unitree Go2 EDU on the robot: sensor poses of the Unitree go2_description.
 # For the newtonian simulator, use newtonian_go2.yaml ; its sensor poses differ (see the README).
-/**/estimators_terrain:
+/**/peach_estimators_terrain:
 
   ros__parameters:
 

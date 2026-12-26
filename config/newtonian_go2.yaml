@@ -1,7 +1,7 @@
 # Unitree Go2 in newtonian : sensor poses match newtonian/config/unitree_go2.yaml.
 # The camera is at x = 0.35 m because the front plate (base_2 of go2.xml) hides the image at 0.30 m.
 # The lidar is at z = -0.10 m because the L1 housing (base_0, base_1 of go2.xml) hides it at the go2_description pose.
-/**/estimators_terrain:
+/**/peach_estimators_terrain:
 
   ros__parameters:
 

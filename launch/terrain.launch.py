@@ -10,17 +10,17 @@ from launch_ros.actions import Node, SetParameter
 
 def _node(context: LaunchContext) -> list:
     """
-    Resolve the config file path and construct the estimators_terrain node action.
+    Resolve the config file path and construct the peach_estimators_terrain node action.
     """
     config = LaunchConfiguration("config").perform(context=context)
     if not os.path.isabs(config):
-        config = os.path.join(get_package_share_directory("estimators_terrain"), "config", f"{config}.yaml")
+        config = os.path.join(get_package_share_directory("peach_estimators_terrain"), "config", f"{config}.yaml")
     namespace = LaunchConfiguration("namespace").perform(context=context).strip("/")
     return [
         Node(
-            package="estimators_terrain",
+            package="peach_estimators_terrain",
             executable="terrain",
-            name="estimators_terrain",
+            name="peach_estimators_terrain",
             namespace=namespace,
             output="screen",
             parameters=[config],

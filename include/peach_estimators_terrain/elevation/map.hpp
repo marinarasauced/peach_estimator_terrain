@@ -15,7 +15,7 @@
 #include <vector>
 
 
-namespace estimators::terrain {
+namespace peach::estimators::terrain {
 
     /**
      * @brief Value that a ring of unknown cells takes from its known neighbors.
@@ -344,4 +344,4 @@ namespace estimators::terrain {
         );
     };
 
-} // namespace estimators::terrain
+} // namespace peach::estimators::terrain

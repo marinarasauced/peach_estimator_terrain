@@ -15,10 +15,10 @@
 #include <stdexcept>
 #include <utility>
 
-#include "estimators_terrain/elevation/map.hpp"
+#include "peach_estimators_terrain/elevation/map.hpp"
 
 
-namespace estimators::terrain {
+namespace peach::estimators::terrain {
 
     namespace impl {
 
@@ -569,4 +569,4 @@ namespace estimators::terrain {
         return med;
     }
 
-} // namespace estimators::terrain
+} // namespace peach::estimators::terrain

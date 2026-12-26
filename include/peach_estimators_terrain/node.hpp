@@ -24,14 +24,14 @@
 #include <sensor_msgs/msg/point_cloud2.hpp>
 #include <visualization_msgs/msg/marker_array.hpp>
 
-#include "estimators_terrain/config.hpp"
-#include "estimators_terrain/elevation/map.hpp"
-#include "estimators_terrain/elevation/projection.hpp"
-#include "estimators_terrain/msg/diagnostic.hpp"
-#include "estimators_terrain/msg/terrain.hpp"
+#include "peach_estimators_terrain/config.hpp"
+#include "peach_estimators_terrain/elevation/map.hpp"
+#include "peach_estimators_terrain/elevation/projection.hpp"
+#include "peach_estimators_terrain/msg/diagnostic.hpp"
+#include "peach_estimators_terrain/msg/terrain.hpp"
 
 
-namespace estimators::terrain {
+namespace peach::estimators::terrain {
 
     /**
      * @brief Base pose of one odometry message.
@@ -236,13 +236,13 @@ namespace estimators::terrain {
         rclcpp::Subscription<sensor_msgs::msg::PointCloud2>::SharedPtr cloud_sub_;
         rclcpp::Subscription<nav_msgs::msg::Odometry>::SharedPtr odometry_sub_;
         rclcpp::Subscription<sensor_msgs::msg::JointState>::SharedPtr joint_state_sub_;
-        rclcpp::Publisher<estimators_terrain::msg::Terrain>::SharedPtr terrain_pub_;
-        rclcpp::Publisher<estimators_terrain::msg::Diagnostic>::SharedPtr diagnostic_pub_;
+        rclcpp::Publisher<peach_estimators_terrain::msg::Terrain>::SharedPtr terrain_pub_;
+        rclcpp::Publisher<peach_estimators_terrain::msg::Diagnostic>::SharedPtr diagnostic_pub_;
         rclcpp::Publisher<visualization_msgs::msg::MarkerArray>::SharedPtr markers_pub_;
         rclcpp::TimerBase::SharedPtr publish_timer_;
         rclcpp::TimerBase::SharedPtr markers_timer_;
-        estimators_terrain::msg::Terrain terrain_msg_;
-        estimators_terrain::msg::Diagnostic diagnostic_msg_;
+        peach_estimators_terrain::msg::Terrain terrain_msg_;
+        peach_estimators_terrain::msg::Diagnostic diagnostic_msg_;
     };
 
-} // namespace estimators::terrain
+} // namespace peach::estimators::terrain

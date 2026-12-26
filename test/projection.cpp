@@ -15,21 +15,21 @@
 
 #include <gtest/gtest.h>
 
-#include "estimators_terrain/elevation/projection.hpp"
+#include "peach_estimators_terrain/elevation/projection.hpp"
 
 
 namespace {
 
-    using estimators::terrain::interpolate;
-    using estimators::terrain::optical_in_camera;
-    using estimators::terrain::Pinhole;
-    using estimators::terrain::Point;
-    using estimators::terrain::Pose;
-    using estimators::terrain::PoseVariance;
-    using estimators::terrain::ProjectionParameters;
-    using estimators::terrain::RangeParameters;
-    using estimators::terrain::SelfFilter;
-    using estimators::terrain::Vector3;
+    using peach::estimators::terrain::interpolate;
+    using peach::estimators::terrain::optical_in_camera;
+    using peach::estimators::terrain::Pinhole;
+    using peach::estimators::terrain::Point;
+    using peach::estimators::terrain::Pose;
+    using peach::estimators::terrain::PoseVariance;
+    using peach::estimators::terrain::ProjectionParameters;
+    using peach::estimators::terrain::RangeParameters;
+    using peach::estimators::terrain::SelfFilter;
+    using peach::estimators::terrain::Vector3;
 
 
     void expect_near(
@@ -158,7 +158,7 @@ TEST(Measure, LidarPointGoesToTheWorldFrameWithRangeNoiseOnAVerticalRay)
     const std::vector<Vector3> cloud{{0.0f, 0.0f, 0.4f}, {0.0f, 0.0f, 0.01f}};
 
     std::vector<Point> points;
-    estimators::terrain::measure(cloud.data(), cloud.size(), base_sensor, world_base, PoseVariance{}, parameters, SelfFilter{}, points);
+    peach::estimators::terrain::measure(cloud.data(), cloud.size(), base_sensor, world_base, PoseVariance{}, parameters, SelfFilter{}, points);
 
     ASSERT_EQ(points.size(), 1u);
     EXPECT_NEAR(points[0].x, 1.3f, 1e-5f);
@@ -174,7 +174,7 @@ TEST(Measure, HorizontalRayHasTheLateralNoise)
     const std::vector<Vector3> cloud{{2.0f, 0.0f, 0.0f}};
 
     std::vector<Point> points;
-    estimators::terrain::measure(cloud.data(), cloud.size(), Pose{}, Pose{}, PoseVariance{}, parameters, SelfFilter{}, points);
+    peach::estimators::terrain::measure(cloud.data(), cloud.size(), Pose{}, Pose{}, PoseVariance{}, parameters, SelfFilter{}, points);
 
     ASSERT_EQ(points.size(), 1u);
     EXPECT_NEAR(points[0].variance, 0.004f * 0.004f, 1e-8f);
@@ -202,9 +202,9 @@ TEST(Project, AxialNoiseFollowsThePixelRay)
 TEST(LegCapsules, HomePoseFootIsBelowTheHip)
 {
     const float q[4][3] = {{0.0f, 0.9f, -1.8f}, {0.0f, 0.9f, -1.8f}, {0.0f, 0.9f, -1.8f}, {0.0f, 0.9f, -1.8f}};
-    std::vector<estimators::terrain::Capsule> capsules;
+    std::vector<peach::estimators::terrain::Capsule> capsules;
 
-    estimators::terrain::leg_capsules(estimators::terrain::LegGeometry{}, q, 0.03f, capsules);
+    peach::estimators::terrain::leg_capsules(peach::estimators::terrain::LegGeometry{}, q, 0.03f, capsules);
 
     ASSERT_EQ(capsules.size(), 8u);
     const Vector3 foot = capsules[1].b;
@@ -256,7 +256,7 @@ TEST(Measure, MaxHeightUsesWorldHeightAboveBaseOnPitchedRobot)
 
     const std::vector<Vector3> cloud{ground_in_base, high_in_base};
     std::vector<Point> points;
-    estimators::terrain::measure(cloud.data(), cloud.size(), Pose{}, world_base, PoseVariance{1e-4f, 0.0f, 0.0f}, parameters, SelfFilter{}, points);
+    peach::estimators::terrain::measure(cloud.data(), cloud.size(), Pose{}, world_base, PoseVariance{1e-4f, 0.0f, 0.0f}, parameters, SelfFilter{}, points);
 
     ASSERT_EQ(points.size(), 1u);
     EXPECT_NEAR(points[0].x, 1.5f, 1e-4f);
@@ -299,7 +299,7 @@ TEST(Measure, IgnoresZeroRangePointWhenMinRangeIsZero)
     const std::vector<Vector3> cloud{{0.0f, 0.0f, 0.0f}, {1.0f, 0.0f, 0.0f}};
     std::vector<Point> points;
 
-    estimators::terrain::measure(cloud.data(), cloud.size(), Pose{}, Pose{}, PoseVariance{}, parameters, SelfFilter{}, points);
+    peach::estimators::terrain::measure(cloud.data(), cloud.size(), Pose{}, Pose{}, PoseVariance{}, parameters, SelfFilter{}, points);
 
     ASSERT_EQ(points.size(), 1u);
     EXPECT_TRUE(std::isfinite(points[0].z));

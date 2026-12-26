@@ -16,11 +16,11 @@
 
 #include <rclcpp/rclcpp.hpp>
 
-#include "estimators_terrain/elevation/map.hpp"
-#include "estimators_terrain/elevation/projection.hpp"
+#include "peach_estimators_terrain/elevation/map.hpp"
+#include "peach_estimators_terrain/elevation/projection.hpp"
 
 
-namespace estimators::terrain {
+namespace peach::estimators::terrain {
 
     /**
      * @brief Topics used by the terrain estimator node.
@@ -181,4 +181,4 @@ namespace estimators::terrain {
         rclcpp::Node& node
     );
 
-} // namespace estimators::terrain
+} // namespace peach::estimators::terrain

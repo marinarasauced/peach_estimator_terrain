@@ -1,4 +1,4 @@
-# estimators_terrain
+# peach_estimators_terrain
 
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-26.04-E95420?logo=ubuntu&logoColor=white)
 ![ROS 2](https://img.shields.io/badge/ROS_2-Lyrical-22314E?logo=ros&logoColor=white)
@@ -6,8 +6,7 @@
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
 Robot-centric 2.5D elevation map estimator from 3D lidar or depth camera and odometry.
-It fuses height observations into a world-aligned sliding grid, removes points on the robot body
-and legs, and publishes `estimators_terrain/msg/Terrain` and `estimators_terrain/msg/Diagnostic`.
+It fuses height observations into a world-aligned sliding grid, removes points on the robot body and legs, and publishes `peach_estimators_terrain/msg/Terrain` and `peach_estimators_terrain/msg/Diagnostic`.
 
 ![Terrain elevation map](docs/images/terrain.gif)
 
@@ -40,8 +39,7 @@ All AI contributions were reviewed, tested, and applied by the author.
 | CMake                        | >= 3.28        |
 | C++                          | C++20          |
 | `ament_cmake_gtest` (tests)  | ROS 2 Lyrical  |
-
-The C++ estimator has no dependency on `peach_math` or any other external C++ library.
+| `newtonian` venv (optional)  | Python 3.14    |
 
 ## Installation
 
@@ -49,22 +47,22 @@ Place the package in your ROS 2 workspace, install dependencies with `rosdep`, a
 
 ```zsh
 cd ~/ros2_ws
-rosdep install --from-paths src/estimators_terrain --ignore-src -r -y
-python3 -m colcon build --symlink-install --packages-select estimators_terrain
+rosdep install --from-paths src/peach_estimators_terrain --ignore-src -r -y
+python3 -m colcon build --symlink-install --packages-select peach_estimators_terrain
 source install/setup.zsh
 ```
 
 To register the package in an `orchard` `blueprint.yaml`:
 
 ```yaml
-- name: estimators_terrain
-  path: ros2_ws/src/estimators/estimators_terrain
+- name: peach_estimators_terrain
+  path: ros2_ws/src/estimators/peach_estimators_terrain
 ```
 
 To build and run the unit tests:
 
 ```zsh
-python3 -m colcon test --packages-select estimators_terrain --event-handlers console_direct+
+python3 -m colcon test --packages-select peach_estimators_terrain --event-handlers console_direct+
 python3 -m colcon test-result --all --verbose
 ```
 
@@ -73,19 +71,19 @@ python3 -m colcon test-result --all --verbose
 Run on the real Unitree Go2 (uses wall time by default):
 
 ```zsh
-ros2 launch estimators_terrain terrain.launch.py config:=unitree_go2
+ros2 launch peach_estimators_terrain terrain.launch.py config:=unitree_go2
 ```
 
 Run with the `newtonian` simulator (enable `/clock` time and match the simulator namespace):
 
 ```zsh
-ros2 launch estimators_terrain terrain.launch.py config:=newtonian_go2 namespace:=unitree_go2 use_sim_time:=true
+ros2 launch peach_estimators_terrain terrain.launch.py config:=newtonian_go2 namespace:=unitree_go2 use_sim_time:=true
 ```
 
 Run with a custom parameter file:
 
 ```zsh
-ros2 launch estimators_terrain terrain.launch.py config:=/path/to/parameters.yaml
+ros2 launch peach_estimators_terrain terrain.launch.py config:=/path/to/parameters.yaml
 ```
 
 ## Configurations

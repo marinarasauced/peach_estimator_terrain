@@ -12,10 +12,10 @@
 #include <algorithm>
 #include <cmath>
 
-#include "estimators_terrain/elevation/projection.hpp"
+#include "peach_estimators_terrain/elevation/projection.hpp"
 
 
-namespace estimators::terrain {
+namespace peach::estimators::terrain {
 
     namespace impl {
 
@@ -350,4 +350,4 @@ namespace estimators::terrain {
         return robot;
     }
 
-} // namespace estimators::terrain
+} // namespace peach::estimators::terrain

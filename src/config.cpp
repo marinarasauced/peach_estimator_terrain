@@ -4,7 +4,7 @@
 // Date : 2026-12-08
 // Created by : Marina NELSON
 //
-// This file declares and validates the ROS 2 parameters for the estimators_terrain node.
+// This file declares and validates the ROS 2 parameters for the peach_estimators_terrain node.
 //
 // =================================================================================================
 
@@ -14,10 +14,10 @@
 #include <string>
 #include <vector>
 
-#include "estimators_terrain/config.hpp"
+#include "peach_estimators_terrain/config.hpp"
 
 
-namespace estimators::terrain {
+namespace peach::estimators::terrain {
 
     namespace impl {
 
@@ -277,9 +277,9 @@ namespace estimators::terrain {
             throw std::invalid_argument("topics.odometry must not be empty");
         }
         c.topics.joint_states = d.declare<std::string>("topics.joint_states", "joint_states", "joint positions for the leg capsules of the self filter");
-        c.topics.terrain = d.declare<std::string>("topics.terrain", "terrain", "output height map (estimators_terrain/msg/Terrain)");
+        c.topics.terrain = d.declare<std::string>("topics.terrain", "terrain", "output height map (peach_estimators_terrain/msg/Terrain)");
         c.topics.markers = d.declare<std::string>("topics.markers", "terrain/markers", "output markers of the height map");
-        c.topics.diagnostic = d.declare<std::string>("topics.diagnostic", "estimators/terrain/diagnostic", "output diagnostic topic (estimators_terrain/Diagnostic); empty: off");
+        c.topics.diagnostic = d.declare<std::string>("topics.diagnostic", "estimators/terrain/diagnostic", "output diagnostic topic (peach_estimators_terrain/Diagnostic); empty: off");
         c.frame_id = d.declare<std::string>("frame_id", "odom", "world frame of the odometry and of the output");
 
         const std::vector<double> offset = d.reals("camera.offset", {0.30, 0.0, 0.05, 0.0, 0.52, 0.0}, "pose of the camera frame (x forward, y left, z up) in the base frame [x, y, z, roll, pitch, yaw] in m and rad");
@@ -393,4 +393,4 @@ namespace estimators::terrain {
         return c;
     }
 
-} // namespace estimators::terrain
+} // namespace peach::estimators::terrain
